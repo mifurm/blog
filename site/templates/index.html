@@ -30,11 +30,11 @@
         <a class="card{% if loop.first %} featured{% endif %}" href="{{ a.path }}">
           <img src="{{ a.path }}{{ a.cover }}" alt="" width="1200" height="630" loading="lazy" decoding="async">
           <div class="card-body">
-            <ul class="tags">{% for tag in a.tags %}<li>{{ tag }}</li>{% endfor %}</ul>
             <h3>{{ a.title }}</h3>
             <p>{{ a.subtitle }}</p>
             <p class="meta"><time datetime="{{ a.date }}">{{ a.date_display }}</time> · {{ a.minutes }} min read</p>
           </div>
+          <ul class="tags">{% for tag in a.tags %}<li>{{ tag }}</li>{% endfor %}</ul>
         </a>
         {% endfor %}
       </div>
