@@ -1,0 +1,13 @@
+# Dependencies and build output
+node_modules/
+_site/
+__pycache__/
+.venv/
+
+# Local diagram previews and scratch files
+tools/diagrams/_preview/
+tools/diagrams/_scratch/
+
+# OS / editor
+.DS_Store
+.vscode/

@@ -1,0 +1,16 @@
+{
+  "name": "blog-diagrams",
+  "private": true,
+  "type": "module",
+  "description": "Generates the article diagrams (SVG + PNG) with exact text metrics and outlined glyphs.",
+  "scripts": {
+    "build": "node build.mjs",
+    "png": "node render-png.mjs"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.3.0",
+    "fontkit": "^3.0.0",
+    "lucide-static": "^1.78.0",
+    "playwright-core": "^1.65.1"
+  }
+}

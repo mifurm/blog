@@ -1,0 +1,42 @@
+name: Verify diagrams
+
+# The SVGs in articles/*/images are generated artifacts. This check rebuilds them from
+# tools/diagrams (clean install from the lockfile) and fails if the committed files differ.
+
+on:
+  pull_request:
+    paths:
+      - "tools/diagrams/**"
+      - "articles/**/images/**"
+      - ".github/workflows/diagrams.yml"
+  push:
+    branches: [main]
+    paths:
+      - "tools/diagrams/**"
+      - "articles/**/images/**"
+      - ".github/workflows/diagrams.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tools/diagrams
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: tools/diagrams/package-lock.json
+
+      - run: npm ci
+
+      - run: node build.mjs
+
+      - name: Committed SVGs must match the generator output
+        run: git diff --exit-code --stat -- ../../articles

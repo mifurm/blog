@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% set parts = a.title.split(': ', 1) %}
+{% block title %}{{ a.title }} · {{ site.name }}{% endblock %}
+{% block description %}{{ a.description }}{% endblock %}
+{% block canonical %}{{ a.url }}{% endblock %}
+{% block bodyclass %}is-article{% endblock %}
+{% block meta %}
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:title" content="{{ a.title }}">
+  <meta property="og:description" content="{{ a.description }}">
+  <meta property="og:url" content="{{ a.url }}">
+  <meta property="og:image" content="{{ a.image_url }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Cover: an AI core inside a dashed isolation boundary, disconnected from the cloud.">
+  <meta property="article:published_time" content="{{ a.date }}">
+  <meta property="article:author" content="{{ a.author }}">
+{% for tag in a.tags %}
+  <meta property="article:tag" content="{{ tag }}">
+{% endfor %}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ a.title }}">
+  <meta name="twitter:description" content="{{ a.description }}">
+  <meta name="twitter:image" content="{{ a.image_url }}">
+  <script type="application/ld+json">{{ {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": a.title,
+    "description": a.description,
+    "image": a.image_url,
+    "datePublished": a.date,
+    "dateModified": a.date,
+    "author": {"@type": "Person", "name": a.author, "url": "https://github.com/" ~ site.github},
+    "mainEntityOfPage": a.url,
+    "keywords": a.tags | join(", ")
+  } | tojson }}</script>
+{% endblock %}
+
+{% block main %}
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">{{ a.tags[0] }}</p>
+          <h1>
+            {% if parts | length > 1 %}
+            <span class="h1-main">{{ parts[0] }}</span>
+            <span class="h1-sub">{{ parts[1] }}</span>
+            {% else %}
+            {{ a.title }}
+            {% endif %}
+          </h1>
+          <p class="lede">{{ a.subtitle }}</p>
+          <div class="byline">
+            <span class="avatar" aria-hidden="true">MF</span>
+            <span class="who"><strong>{{ a.author }}</strong><span>{{ a.role }}</span></span>
+            <span class="sep" aria-hidden="true"></span>
+            <span class="when"><time datetime="{{ a.date }}">{{ a.date_display }}</time><span class="sep" aria-hidden="true"></span><span>{{ a.minutes }} min read</span></span>
+          </div>
+          <ul class="tags" aria-label="Topics">
+            {% for tag in a.tags %}<li>{{ tag }}</li>{% endfor %}
+          </ul>
+        </div>
+        <img class="hero-art" src="{{ a.path }}{{ a.hero_art }}" alt="" width="600" height="600" decoding="async">
+      </div>
+    </section>
+
+    <div class="content">
+      <nav class="toc" aria-label="Contents">
+        <h2>In this article</h2>
+        <ul>
+          {% for t in a.toc %}
+          <li><a href="#{{ t.id }}">{{ t.text }}</a></li>
+          {% endfor %}
+        </ul>
+      </nav>
+
+      <article class="prose">
+{{ a.body | safe }}
+      </article>
+
+      <aside class="article-foot" aria-label="More">
+        <a class="btn ghost" href="https://github.com/{{ site.repo }}/blob/main/articles/{{ a.slug }}/README.md" rel="noopener">View the Markdown source on GitHub</a>
+        <a class="btn ghost" href="{{ site.base }}/">All articles</a>
+      </aside>
+    </div>
+{% endblock %}

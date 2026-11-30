@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ site.title }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ site.description }}{% endblock %}">
+  <meta name="author" content="{{ site.name }}">
+  <meta name="theme-color" content="#0b2a55">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="{% block canonical %}{{ site.base_url }}/{% endblock %}">
+{% block meta %}{% endblock %}
+  <link rel="icon" href="{{ site.base }}/assets/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ site.base }}/feed.xml">
+  <link rel="preload" href="{{ site.base }}/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="{{ site.base }}/assets/site.css">
+</head>
+<body class="{% block bodyclass %}{% endblock %}">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="{{ site.base }}/" aria-label="{{ site.name }}, home">
+        <svg class="logo" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b2a55"/><stop offset="1" stop-color="#0f6cbd"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg)"/><circle cx="16" cy="16" r="9.5" fill="none" stroke="#8cc2ff" stroke-width="1.6" stroke-dasharray="1.6 3.1" stroke-linecap="round"/><circle cx="16" cy="16" r="4.2" fill="#fff"/></svg>
+        <span class="brand-name">{{ site.name }}</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="{{ site.base }}/">Articles</a>
+        <a href="https://github.com/{{ site.github }}" rel="me noopener">GitHub</a>
+        <a href="{{ site.base }}/feed.xml">Feed</a>
+        <button class="theme-toggle" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">
+          <svg class="t-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="t-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+{% block main %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="disclaimer">{{ site.disclaimer }}</p>
+      <p class="links">
+        <a href="https://github.com/{{ site.github }}" rel="me noopener">GitHub profile</a>
+        <a href="https://github.com/{{ site.repo }}" rel="noopener">Source of this site</a>
+        <a href="{{ site.base }}/feed.xml">Atom feed</a>
+      </p>
+      <p class="credits">Set in <a href="https://rsms.me/inter/" rel="noopener">Inter</a> (SIL OFL). Diagram icons by <a href="https://lucide.dev" rel="noopener">Lucide</a> (ISC).</p>
+    </div>
+  </footer>
+  <script src="{{ site.base }}/assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block meta %}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:title" content="{{ site.title }}">
+  <meta property="og:description" content="{{ site.description }}">
+  <meta property="og:url" content="{{ site.base_url }}/">
+  {% if articles %}
+  <meta property="og:image" content="{{ articles[0].image_url }}">
+  <meta name="twitter:image" content="{{ articles[0].image_url }}">
+  {% endif %}
+  <meta name="twitter:card" content="summary_large_image">
+{% endblock %}
+
+{% block main %}
+    <section class="hero hero-home">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Blog</p>
+          <h1><span class="h1-main">{{ site.name }}</span></h1>
+          <p class="lede">{{ site.tagline }}</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="content home">
+      <h2 class="section-label">Articles</h2>
+      <div class="cards">
+        {% for a in articles %}
+        <a class="card{% if loop.first %} featured{% endif %}" href="{{ a.path }}">
+          <img src="{{ a.path }}{{ a.cover }}" alt="" width="1200" height="630" loading="lazy" decoding="async">
+          <div class="card-body">
+            <ul class="tags">{% for tag in a.tags %}<li>{{ tag }}</li>{% endfor %}</ul>
+            <h3>{{ a.title }}</h3>
+            <p>{{ a.subtitle }}</p>
+            <p class="meta"><time datetime="{{ a.date }}">{{ a.date_display }}</time> · {{ a.minutes }} min read</p>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+{% endblock %}

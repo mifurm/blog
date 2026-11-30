@@ -1,0 +1,12 @@
+{
+  "title": "Beyond Data Residency: Architecting Truly Disconnected AI with Azure Local",
+  "subtitle": "An architectural perspective on building AI platforms that remain operational when cloud connectivity is no longer an option.",
+  "description": "A reference architecture for AI platforms that keep processing, managing and recovering without the cloud, using Azure Local, disconnected containers and Foundry Local.",
+  "date": "2026-11-30",
+  "author": "Michal Furmankiewicz",
+  "role": "Microsoft Solution Engineer",
+  "tags": ["Reference architecture", "Azure Local", "Disconnected AI containers", "Air-gapped operations"],
+  "cover": "images/cover.svg",
+  "hero_art": "images/hero-art.svg",
+  "og_image": "images/og-card.png"
+}
