@@ -28,6 +28,15 @@ SITE = Path(__file__).resolve().parent
 ARTICLES = ROOT / "articles"
 WORDS_PER_MINUTE = 215
 
+# The first article predates the `og_image_alt` field in article.json. Every newer article must set it.
+LEGACY_OG_IMAGE_ALT = {
+    "beyond-data-residency": "Cover: an AI core inside a dashed isolation boundary, disconnected from the cloud.",
+}
+
+# The first article keeps its original table markup byte for byte. Newer articles get keyboard-focusable
+# table regions, which axe requires for tables that scroll horizontally on narrow screens.
+LEGACY_TABLE_MARKUP = {"beyond-data-residency"}
+
 ALERTS = {
     "NOTE": ("Note", "info"),
     "TIP": ("Tip", "lightbulb"),
@@ -126,7 +135,11 @@ def postprocess(body: str, article_dir: Path) -> tuple[str, list[dict], int, lis
 
     # --- tables scroll horizontally on small screens
     for table in soup.find_all("table"):
-        wrap = soup.new_tag("div", attrs={"class": "table-wrap"})
+        attrs = {"class": "table-wrap"}
+        if article_dir.name not in LEGACY_TABLE_MARKUP:
+            heads = [th.get_text(" ", strip=True) for th in table.find_all("th")]
+            attrs.update({"role": "region", "tabindex": "0", "aria-label": "Table: " + ", ".join(heads)})
+        wrap = soup.new_tag("div", attrs=attrs)
         table.wrap(wrap)
 
     # --- headings: GitHub-compatible ids + permalink anchors, collect contents
@@ -164,6 +177,7 @@ def postprocess(body: str, article_dir: Path) -> tuple[str, list[dict], int, lis
 def load_article(adir: Path) -> dict:
     meta = json.loads((adir / "article.json").read_text(encoding="utf8"))
     meta["slug"] = adir.name
+    meta.setdefault("og_image_alt", LEGACY_OG_IMAGE_ALT.get(adir.name, ""))
     meta["date_obj"] = dt.date.fromisoformat(meta["date"])
     meta["date_display"] = f"{meta['date_obj']:%B} {meta['date_obj'].day}, {meta['date_obj'].year}"
     return meta
@@ -194,6 +208,8 @@ def main() -> int:
     articles, all_problems = [], []
     for adir in sorted(p for p in ARTICLES.iterdir() if (p / "article.json").exists()):
         meta = load_article(adir)
+        if not meta["og_image_alt"]:
+            all_problems.append(f"{adir.name}: article.json needs an og_image_alt describing the social card")
         source = (adir / "README.md").read_text(encoding="utf8")
         body, toc, words, problems = postprocess(md.render(strip_blocks(source)), adir)
         minutes = max(1, round(words / WORDS_PER_MINUTE))

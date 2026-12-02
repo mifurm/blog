@@ -1,18 +1,30 @@
 <div align="center">
 
-<a href="https://mifurm.github.io/blog/articles/beyond-data-residency/">
-  <img src="articles/beyond-data-residency/images/cover.svg" alt="Beyond Data Residency: Architecting truly disconnected AI with Azure Local. An AI core inside a dashed isolation boundary, disconnected from the cloud." width="100%">
+<a href="https://mifurm.github.io/blog/articles/litellm-langfuse-ai-gateway-azure/">
+  <img src="articles/litellm-langfuse-ai-gateway-azure/images/cover.svg" alt="Building an Enterprise AI Gateway with LiteLLM and Langfuse on Microsoft Azure. Applications and agents send requests through a central AI gateway to model providers, while an observability panel records traces." width="100%">
 </a>
 
 # Michal Furmankiewicz · Blog
 
 **Architecture notes on Azure, AI and sovereign cloud.**
 
-[**Read the latest article on the web →**](https://mifurm.github.io/blog/articles/beyond-data-residency/)
+[**Read the latest article on the web →**](https://mifurm.github.io/blog/articles/litellm-langfuse-ai-gateway-azure/)
 
 </div>
 
 ## Articles
+
+### [Building an Enterprise AI Gateway with LiteLLM and Langfuse on Microsoft Azure](articles/litellm-langfuse-ai-gateway-azure/README.md)
+
+*An architectural approach to deploying an AI gateway and observability platform using Azure Kubernetes Service and managed cloud services.*
+
+December 2, 2026 · 8 min read · `Reference architecture` `AI gateway` `LLM observability` `Azure Kubernetes Service`
+
+A reference architecture for a shared AI gateway (LiteLLM) and LLM observability platform (Langfuse) on AKS with managed Azure data services, high availability and active-passive disaster recovery. Includes eight purpose-built diagrams with light and dark variants.
+
+- **[Read it as a web page](https://mifurm.github.io/blog/articles/litellm-langfuse-ai-gateway-azure/)**: the best reading experience, with click-to-zoom diagrams and a dark theme.
+- [Read it on GitHub](articles/litellm-langfuse-ai-gateway-azure/README.md): the same Markdown, rendered here.
+- [Browse the diagrams](articles/litellm-langfuse-ai-gateway-azure/images/): vector SVG, each in a light and a dark variant.
 
 ### [Beyond Data Residency: Architecting Truly Disconnected AI with Azure Local](articles/beyond-data-residency/README.md)
 

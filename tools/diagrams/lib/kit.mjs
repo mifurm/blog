@@ -341,6 +341,39 @@ export class Diagram {
   }
 
   // ---------- composition helpers ----------
+  /**
+   * Compact service row: tinted icon tile, name, one descriptive line, optional third line and an optional
+   * status chip on the title line. Text is centred vertically in the row.
+   */
+  row(x, y, w, h, o = {}) {
+    const { icon, tone = 'blue', title, sub, extra, chip, chipTone = 'green', dash, tile = 34, titleSize = 17, subSize = 14.5 } = o;
+    const t = this.tone(tone);
+    this.rect(x, y, w, h, { r: 12, fill: 'card', stroke: t.mid, sw: 1.5, dash, shadow: dash ? 0 : 1 });
+    let tx = x + 14;
+    if (icon) {
+      this.iconBadge(x + 12 + tile / 2, y + h / 2, icon, { size: tile, bg: t.fill, fg: t.fg, border: t.mid, r: 10, iconSize: Math.round(tile * 0.56) });
+      tx = x + 12 + tile + 12;
+    }
+    const right = x + w - 12;
+    const chipW = chip ? measure(chip, { size: 14.5, weight: 700, tracking: 0.02 }) + 38 + 10 : 0;
+    const tw = right - tx;
+    const lines = [
+      { str: title, size: titleSize, weight: 700, fill: 'ink', lh: 1.2, width: tw - chipW },
+      sub && { str: sub, size: subSize, weight: 400, fill: 'muted', lh: 1.3, width: tw },
+      extra && { str: extra, size: subSize - 1, weight: 700, fill: t.ink, lh: 1.25, width: tw },
+    ].filter(Boolean);
+    const fits = lines.map((l) => this.fit(l.str, { size: l.size, weight: l.weight, width: l.width, lh: l.lh }));
+    const total = fits.reduce((s, f) => s + f.height, 0) + (lines.length - 1) * 3;
+    if (total + 12 > h) this.warn(`row "${title}" content (${Math.round(total + 12)}px) exceeds height ${Math.round(h)}px`);
+    let cy = y + (h - total) / 2;
+    if (chip) this.chip(right, cy + fits[0].height / 2 - 13, chip, { tone: chipTone, anchor: 'end' });
+    lines.forEach((l, i) => {
+      this.paragraph(tx, cy, l.str, { size: l.size, weight: l.weight, fill: l.fill, width: l.width, lh: l.lh });
+      cy += fits[i].height + 3;
+    });
+    return { bottom: y + h };
+  }
+
   /** Standard header: eyebrow, title and subtitle. Returns the y coordinate where content can start. */
   header({ eyebrow, title, subtitle, x = 44, y = 40, width }) {
     let cy = y;

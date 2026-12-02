@@ -1,0 +1,13 @@
+{
+  "title": "Building an Enterprise AI Gateway with LiteLLM and Langfuse on Microsoft Azure",
+  "subtitle": "An architectural approach to deploying an AI gateway and observability platform using Azure Kubernetes Service and managed cloud services.",
+  "description": "A reference architecture for an enterprise AI gateway and LLM observability platform on Azure: LiteLLM and Langfuse on AKS with managed data services, high availability and active-passive disaster recovery.",
+  "date": "2026-12-02",
+  "author": "Michal Furmankiewicz",
+  "role": "Microsoft Solution Engineer",
+  "tags": ["Reference architecture", "AI gateway", "LLM observability", "Azure Kubernetes Service"],
+  "cover": "images/cover.svg",
+  "hero_art": "images/hero-art.svg",
+  "og_image": "images/og-card.png",
+  "og_image_alt": "Cover: applications and agents send requests through a central AI gateway to model providers, while an observability panel records traces."
+}
